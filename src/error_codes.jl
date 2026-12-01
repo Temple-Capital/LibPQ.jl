@@ -133,6 +133,7 @@
     E22P03,
     E22P04,
     E22P05,
+    E22P07,
     E2200L,
     E2200M,
     E2200N,
@@ -458,6 +459,7 @@ const InvalidTextRepresentation = PQResultError{C22,E22P02}
 const InvalidBinaryRepresentation = PQResultError{C22,E22P03}
 const BadCopyFileFormat = PQResultError{C22,E22P04}
 const UntranslatableCharacter = PQResultError{C22,E22P05}
+const DatumVersionMismatch = PQResultError{C22,E22P07}
 const NotAnXmlDocument = PQResultError{C22,E2200L}
 const InvalidXmlDocument = PQResultError{C22,E2200M}
 const InvalidXmlContent = PQResultError{C22,E2200N}
@@ -840,6 +842,7 @@ const ERROR_NAMES = Dict(
     InvalidBinaryRepresentation => "InvalidBinaryRepresentation",
     BadCopyFileFormat => "BadCopyFileFormat",
     UntranslatableCharacter => "UntranslatableCharacter",
+    DatumVersionMismatch => "DatumVersionMismatch",
     NotAnXmlDocument => "NotAnXmlDocument",
     InvalidXmlDocument => "InvalidXmlDocument",
     InvalidXmlContent => "InvalidXmlContent",
