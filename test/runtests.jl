@@ -10,6 +10,7 @@ using IterTools: imap
 using Logging
 using OffsetArrays
 using SQLStrings
+using Sockets
 using DBInterface
 using TimeZones
 using Tables
@@ -711,14 +712,17 @@ end
 
         @testset "Bad Connection" begin
             @testset "timeout" begin
+                # a local listener that accepts the TCP connection but never responds,
+                # so the connection process stalls until it times out
+                port, server = listenany(ip"127.0.0.1", 0)
                 try
-                    # could be any SSL connection, just need to get through one stage of
-                    # processing successfully so it has an opportunity to time out
-                    LibPQ.Connection("host=enterprisedb.com port=443"; connect_timeout=0.01)
+                    LibPQ.Connection("host=127.0.0.1 port=$port"; connect_timeout=0.5)
                     @test false
                 catch err
                     @test err isa LibPQ.Errors.JLConnectionError
                     @test occursin("timed out", sprint(showerror, err))
+                finally
+                    close(server)
                 end
             end
 
